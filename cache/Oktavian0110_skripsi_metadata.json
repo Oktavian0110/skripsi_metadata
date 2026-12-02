@@ -1,6 +1,221 @@
 {
-    "timestamp": "2026-05-12T08:10:15.898320+00:00",
+    "timestamp": "2026-12-02T09:36:49.000658+00:00",
     "commits": [
+        {
+            "repo_name": "Oktavian0110/skripsi_metadata",
+            "commit_sha": "ad25f0eb7b296dae64620c1f52d360480e61de89",
+            "commit_message": "feat: enhance dashboard with detailed git statistics and add new cache file for repository data",
+            "commit_author": "vian",
+            "commit_author_email": "2041720208@student.polinema.ac.id",
+            "commit_date": "2026-07-16 07:10:50+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "app.py",
+                    "additions": 16,
+                    "deletions": 10,
+                    "changes": 26,
+                    "status": "modified"
+                },
+                {
+                    "filename": "cache/vianvande_nirka-studio.json",
+                    "additions": 276,
+                    "deletions": 0,
+                    "changes": 276,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "Oktavian0110/skripsi_metadata",
+            "commit_sha": "822b0ffb65971a472a2bce2f1d2c4fc7260937e8",
+            "commit_message": "feat: implement dashboard and result view templates with base layout",
+            "commit_author": "vian",
+            "commit_author_email": "2041720208@student.polinema.ac.id",
+            "commit_date": "2026-05-12 10:32:50+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "templates/ai_results.html",
+                    "additions": 2,
+                    "deletions": 2,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/base.html",
+                    "additions": 47,
+                    "deletions": 34,
+                    "changes": 81,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/dashboard.html",
+                    "additions": 284,
+                    "deletions": 189,
+                    "changes": 473,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "Oktavian0110/skripsi_metadata",
+            "commit_sha": "7e8cca2d43482e11de6098a4f418e58ba7e211d0",
+            "commit_message": "feat: implement complete frontend dashboard with repository analysis, visualization, and contributor tracking templates",
+            "commit_author": "vian",
+            "commit_author_email": "2041720208@student.polinema.ac.id",
+            "commit_date": "2026-05-12 08:59:17+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "cache/Oktavian0110_Alaskaki-Project.json",
+                    "additions": 1,
+                    "deletions": 1,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "cache/Oktavian0110_nirka-studio.json",
+                    "additions": 60,
+                    "deletions": 0,
+                    "changes": 60,
+                    "status": "added"
+                },
+                {
+                    "filename": "cache/Oktavian0110_skripsi_metadata.json",
+                    "additions": 26,
+                    "deletions": 1,
+                    "changes": 27,
+                    "status": "modified"
+                },
+                {
+                    "filename": "cache/qalbiiazzahra_project-big-data-2023.json",
+                    "additions": 1,
+                    "deletions": 1,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "clean_chart.py",
+                    "additions": 16,
+                    "deletions": 0,
+                    "changes": 16,
+                    "status": "added"
+                },
+                {
+                    "filename": "fix_last.py",
+                    "additions": 23,
+                    "deletions": 0,
+                    "changes": 23,
+                    "status": "added"
+                },
+                {
+                    "filename": "git_extractor.py",
+                    "additions": 20,
+                    "deletions": 12,
+                    "changes": 32,
+                    "status": "modified"
+                },
+                {
+                    "filename": "polish_final.py",
+                    "additions": 61,
+                    "deletions": 0,
+                    "changes": 61,
+                    "status": "added"
+                },
+                {
+                    "filename": "polish_ui.py",
+                    "additions": 40,
+                    "deletions": 0,
+                    "changes": 40,
+                    "status": "added"
+                },
+                {
+                    "filename": "polish_ui_2.py",
+                    "additions": 37,
+                    "deletions": 0,
+                    "changes": 37,
+                    "status": "added"
+                },
+                {
+                    "filename": "replace.py",
+                    "additions": 24,
+                    "deletions": 0,
+                    "changes": 24,
+                    "status": "added"
+                },
+                {
+                    "filename": "static/css/style.css",
+                    "additions": 187,
+                    "deletions": 76,
+                    "changes": 263,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/ai_results.html",
+                    "additions": 40,
+                    "deletions": 40,
+                    "changes": 80,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/base.html",
+                    "additions": 8,
+                    "deletions": 8,
+                    "changes": 16,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/compare_repos.html",
+                    "additions": 16,
+                    "deletions": 16,
+                    "changes": 32,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/dashboard.html",
+                    "additions": 96,
+                    "deletions": 96,
+                    "changes": 192,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/data_master.html",
+                    "additions": 21,
+                    "deletions": 17,
+                    "changes": 38,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/pdf_detail.html",
+                    "additions": 26,
+                    "deletions": 26,
+                    "changes": 52,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/repo_detail.html",
+                    "additions": 45,
+                    "deletions": 45,
+                    "changes": 90,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/student_profile.html",
+                    "additions": 20,
+                    "deletions": 20,
+                    "changes": 40,
+                    "status": "modified"
+                },
+                {
+                    "filename": "templates/visualisasi.html",
+                    "additions": 15,
+                    "deletions": 15,
+                    "changes": 30,
+                    "status": "modified"
+                }
+            ]
+        },
         {
             "repo_name": "Oktavian0110/skripsi_metadata",
             "commit_sha": "1ba30dc77753073bd1ab2e7c1995dc64094bfef6",

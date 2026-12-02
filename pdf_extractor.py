@@ -7,12 +7,25 @@ import shutil # <--- Pindahkan ke atas
 import glob   # <--- Pindahkan ke atas
 from PyPDF2 import PdfReader
 import pandas as pd
+import re
+import requests
 
 class PdfExtractor:
     """
     Mengekstrak metadata dan teks lengkap dari dokumen PDF.
     Menggunakan gdown untuk menangani link Google Drive dan mendeteksi nama file asli.
     """
+
+    @staticmethod
+    def _safe_pdf_date(meta, attr):
+        """Membaca tanggal PDF tanpa menggagalkan seluruh dokumen bila formatnya tidak standar."""
+        if not meta:
+            return None
+        try:
+            return getattr(meta, attr)
+        except Exception as e:
+            logging.warning(f"Tanggal '{attr}' pada PDF tidak valid, dikosongkan: {e}")
+            return None
 
     def _extract_single_pdf_metadata(self, file_path):
         """Mengekstrak metadata dari satu file PDF lokal."""
@@ -37,8 +50,8 @@ class PdfExtractor:
                 'title': meta.title if meta and meta.title else "Unknown",
                 'author': meta.author if meta and meta.author else "Unknown",
                 'num_pages': len(reader.pages),
-                'creation_date': meta.creation_date if meta else None,
-                'modification_date': meta.modification_date if meta else None,
+                'creation_date': self._safe_pdf_date(meta, 'creation_date'),
+                'modification_date': self._safe_pdf_date(meta, 'modification_date'),
                 'full_text': full_text,
                 'word_count': len(full_text.split())
             }
@@ -106,33 +119,110 @@ class PdfExtractor:
             logging.error(f"Error mengekstrak file lokal {os.path.basename(file_path)}: {e}")
             return ('unknown_error', [])    
         
+    # ------------------------------------------------------------------
+    # Batch folder Google Drive
+    # ------------------------------------------------------------------
+    DRIVE_API_URL = "https://www.googleapis.com/drive/v3/files"
+    FOLDER_MIME = "application/vnd.google-apps.folder"
+
+    @staticmethod
+    def _parse_folder_id(folder_url):
+        """Mengambil ID folder dari berbagai format URL Google Drive."""
+        m = re.search(r"/folders/([A-Za-z0-9_-]+)", folder_url) or re.search(r"[?&]id=([A-Za-z0-9_-]+)", folder_url)
+        return m.group(1) if m else None
+
+    def _list_pdf_files(self, folder_id, api_key):
+        """
+        Mendaftar seluruh PDF dalam folder (termasuk subfolder) melalui Google Drive API v3.
+        Tidak dibatasi 50 file seperti gdown.download_folder, karena memakai paginasi API.
+        """
+        files, queue = [], [folder_id]
+        while queue:
+            current = queue.pop()
+            page_token = None
+            while True:
+                params = {
+                    "q": f"'{current}' in parents and trashed = false",
+                    "fields": "nextPageToken, files(id, name, mimeType)",
+                    "pageSize": 1000,
+                    "key": api_key,
+                    "supportsAllDrives": "true",
+                    "includeItemsFromAllDrives": "true",
+                }
+                if page_token:
+                    params["pageToken"] = page_token
+                resp = requests.get(self.DRIVE_API_URL, params=params, timeout=30)
+                resp.raise_for_status()
+                data = resp.json()
+                for f in data.get("files", []):
+                    if f["mimeType"] == self.FOLDER_MIME:
+                        queue.append(f["id"])
+                    elif f["mimeType"] == "application/pdf" or f["name"].lower().endswith(".pdf"):
+                        files.append(f)
+                page_token = data.get("nextPageToken")
+                if not page_token:
+                    break
+        return files
+
+    @staticmethod
+    def _unique_name(name, used):
+        """Mencegah file bernama sama saling menimpa (misal mahasiswa mengunggah 2x)."""
+        base, ext = os.path.splitext(name)
+        candidate, i = name, 2
+        while candidate in used:
+            candidate = f"{base} ({i}){ext}"
+            i += 1
+        used.add(candidate)
+        return candidate
+
     def extract_metadata_from_gdrive_folder(self, folder_url):
-        """Mendownload folder GDrive, mengekstrak semua PDF di dalamnya."""
+        """Mendownload seluruh PDF dalam folder GDrive (tanpa batas 50 file) lalu mengekstrak metadatanya."""
         output_folder = 'temp_gdrive_folder'
-        
-        # Buat/Bersihkan folder temp
         if os.path.exists(output_folder):
             shutil.rmtree(output_folder)
         os.makedirs(output_folder)
 
         try:
-            # Download seluruh folder
-            gdown.download_folder(url=folder_url, output=output_folder, quiet=False, use_cookies=False)
-            
+            folder_id = self._parse_folder_id(folder_url)
+            if not folder_id:
+                return ('invalid_link', [])
+
+            api_key = os.getenv('GOOGLE_DRIVE_API_KEY')
             metadata_list = []
-            # Cari semua file .pdf di dalam folder yang didownload
-            pdf_files = glob.glob(f"{output_folder}/**/*.pdf", recursive=True)
-            
-            for file_path in pdf_files:
-                meta = self._extract_single_pdf_metadata(file_path)
-                if meta:
-                    metadata_list.append(meta)
-                    
+
+            if api_key:
+                pdf_files = self._list_pdf_files(folder_id, api_key)
+                logging.info(f"Folder {folder_id}: {len(pdf_files)} PDF ditemukan via Drive API")
+                used = set()
+                for f in pdf_files:
+                    target = os.path.join(output_folder, self._unique_name(f["name"], used))
+                    try:
+                        path = gdown.download(id=f["id"], output=target, quiet=True)
+                        if not path or not os.path.exists(path):
+                            logging.warning(f"Gagal mengunduh {f['name']} ({f['id']})")
+                            continue
+                        meta = self._extract_single_pdf_metadata(path)
+                        if meta:
+                            metadata_list.append(meta)
+                    except Exception as e:
+                        logging.warning(f"Lewati {f['name']}: {e}")
+            else:
+                # Fallback tanpa API key: gdown hanya mampu membaca 50 item pertama
+                logging.warning("GOOGLE_DRIVE_API_KEY tidak diset; memakai gdown (maksimal 50 file per folder).")
+                gdown.download_folder(url=folder_url, output=output_folder, quiet=False,
+                                      use_cookies=False, remaining_ok=True)
+                for file_path in glob.glob(f"{output_folder}/**/*.pdf", recursive=True):
+                    meta = self._extract_single_pdf_metadata(file_path)
+                    if meta:
+                        metadata_list.append(meta)
+
             return ('success', metadata_list)
+        except requests.HTTPError as e:
+            logging.error(f"Drive API menolak permintaan folder {folder_url}: {e}")
+            return ('private', [])
         except Exception as e:
             logging.error(f"Gagal memproses folder {folder_url}: {e}")
             return ('download_error', [])
         finally:
-            # Bersihkan folder sampah setelah selesai
             if os.path.exists(output_folder):
                 shutil.rmtree(output_folder)

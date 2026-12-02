@@ -23,9 +23,11 @@ class AIGrader:
             logging.warning("GEMINI_API_KEY tidak ditemukan di .env")
         
         self.client = genai.Client(api_key=api_key)
-        # Menggunakan gemini-2.5-flash-lite karena versi ini jauh lebih ringan
-        # dan memiliki limit (kuota) harian yang jauh lebih besar dari versi standar/Pro.
+        # Menggunakan gemini-2.5-flash-lite karena versi ini paling ringan dan murah.
+        # Catatan: pada free tier kuotanya terbatas (teramati 20 permintaan/hari per project).
         self.model_name = 'gemini-2.5-flash-lite'
+        # Ditandai True bila kuota HARIAN free tier habis, agar proses batch berhenti
+        self.daily_quota_exhausted = False
 
     def grade_document(self, rubric_text, student_text):
         if not student_text or len(student_text.strip()) < 10:
@@ -92,10 +94,19 @@ class AIGrader:
 
             except Exception as e:
                 error_msg = str(e)
-                if '429' in error_msg or 'RESOURCE_EXHAUSTED' in error_msg:
-                    if attempt < max_retries - 1:
-                        logging.warning(f"API Limit Tercapai (429). Menunggu 32 detik sebelum mencoba lagi...")
-                        time.sleep(32)
-                        continue
+                # Kuota harian habis: percobaan ulang tidak akan berhasil sampai kuota pulih
+                if 'PerDay' in error_msg:
+                    self.daily_quota_exhausted = True
+                    logging.error("Kuota HARIAN Gemini API habis. Penilaian dihentikan sampai kuota pulih.")
+                    return None
+                # Batas per menit (429) atau server sedang sibuk (503): tunggu lalu coba lagi
+                is_rate_limit = '429' in error_msg or 'RESOURCE_EXHAUSTED' in error_msg
+                is_overloaded = '503' in error_msg or 'UNAVAILABLE' in error_msg
+                if (is_rate_limit or is_overloaded) and attempt < max_retries - 1:
+                    wait = 32 if is_rate_limit else 10
+                    reason = "API Limit Tercapai (429)" if is_rate_limit else "Server Gemini sibuk (503)"
+                    logging.warning(f"{reason}. Menunggu {wait} detik sebelum mencoba lagi...")
+                    time.sleep(wait)
+                    continue
                 logging.error(f"ERROR saat AI menilai: {e}")
                 return None

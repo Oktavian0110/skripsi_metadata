@@ -22,7 +22,11 @@ class Analyzer:
                 visitor = ComplexityVisitor.from_code(content)
                 total_complexity = 0
                 func_count = 0
-                for func in visitor.functions:
+                # Hitung fungsi tingkat atas DAN method di dalam class.
+                # visitor.functions hanya berisi fungsi di luar class, sehingga file
+                # yang seluruh logikanya berada di dalam class sebelumnya terlewat.
+                all_functions = list(visitor.functions) + [m for cls in visitor.classes for m in cls.methods]
+                for func in all_functions:
                     total_complexity += func.complexity
                     func_count += 1
                 

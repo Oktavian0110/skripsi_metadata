@@ -172,6 +172,24 @@ def save_git_data_to_db(commits_df, issues_df, prs_df):
             cursor.close()
             conn.close()
 
+def delete_git_data_for_repo(repo_name):
+    """Menghapus data commit, issue, dan PR lama sebuah repositori agar analisis ulang tidak menggandakan data."""
+    conn = get_db_connection()
+    if not conn: return False
+    try:
+        cursor = conn.cursor()
+        for table in ('git_commits', 'git_issues', 'git_pull_requests'):
+            cursor.execute(f"DELETE FROM {table} WHERE repo_name = %s", (repo_name,))
+        conn.commit()
+        return True
+    except Exception as e:
+        logging.error(f"Error deleting old Git data for {repo_name}: {e}")
+        return False
+    finally:
+        if conn and conn.is_connected():
+            cursor.close()
+            conn.close()
+
 def save_complexity_to_db(repo_name, complexity_data):
     """Menyimpan data kompleksitas kode ke database."""
     if not complexity_data:
@@ -599,6 +617,8 @@ def process_git_background(task_id, repo_name, deadline):
             return
             
         background_tasks[task_id]['message'] = f'Menyimpan data dasar ke database...'
+        # Ganti data lama repositori ini agar commit tidak tercatat ganda saat dianalisis ulang
+        delete_git_data_for_repo(repo_name)
         save_git_data_to_db(commits_df, issues_df, prs_df)
         
         background_tasks[task_id]['message'] = f'Menganalisis kompleksitas kode Python...'
@@ -833,7 +853,10 @@ def process_folder_ai_background(task_id, folder_url, rubric_text, rubric_filena
         
         success_count = 0
         skipped_count = 0
+        failed_count = 0
+        quota_stopped_at = None
         total_files = len(students_metadata)
+        ai_grader.daily_quota_exhausted = False
         
         for i, student_data in enumerate(students_metadata):
             student_file_name = student_data['file_name']
@@ -849,6 +872,13 @@ def process_folder_ai_background(task_id, folder_url, rubric_text, rubric_filena
             student_text = student_data['full_text']
             
             ai_result = ai_grader.grade_document(rubric_text, student_text)
+            
+            if not ai_result:
+                if ai_grader.daily_quota_exhausted:
+                    quota_stopped_at = i
+                    break
+                failed_count += 1
+                continue
             
             if ai_result:
                 feedback = ai_result.get('feedback', '')
@@ -888,8 +918,18 @@ def process_folder_ai_background(task_id, folder_url, rubric_text, rubric_filena
         cursor.close()
         conn.close()
         
-        background_tasks[task_id]['status'] = 'completed'
-        background_tasks[task_id]['message'] = f'Selesai! {success_count} dinilai, {skipped_count} dilewati (sudah ada di database).'
+        if quota_stopped_at is not None:
+            remaining = total_files - quota_stopped_at
+            background_tasks[task_id]['status'] = 'error'
+            background_tasks[task_id]['message'] = (f'Kuota harian Gemini API habis. {success_count} dokumen berhasil dinilai, '
+                                                    f'{remaining} belum diproses. Jalankan ulang setelah kuota pulih; '
+                                                    f'dokumen yang sudah dinilai akan dilewati otomatis.')
+        else:
+            background_tasks[task_id]['status'] = 'completed'
+            msg = f'Selesai! {success_count} dinilai, {skipped_count} dilewati (sudah ada di database).'
+            if failed_count:
+                msg += f' {failed_count} gagal dinilai.'
+            background_tasks[task_id]['message'] = msg
         
     except Exception as e:
         logging.error(f"Error in process_folder_ai_background: {e}")
