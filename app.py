@@ -589,7 +589,7 @@ def upload_and_analyze_pdf():
                     else:
                         fail_count += 1
                 if all_metadata:
-                    is_success = analyze_and_save_pdfs(all_metadata)
+                    is_success = analyze_and_save_pdfs(all_metadata, deadline=deadline)
                     if is_success:
                         flash(f'Analisis massal selesai: {success_count} berhasil, {fail_count} gagal. Data berhasil disimpan.', 'success')
                 else:

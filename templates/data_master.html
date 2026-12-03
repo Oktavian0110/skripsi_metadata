@@ -83,7 +83,7 @@
                                     <td class="text-secondary">{{ row.title or 'N/A' }}</td>
                                     <td><a href="{{ url_for('student_profile', author_name=row.author) }}" class="text-info text-decoration-none fw-medium">{{ row.author }}</a></td>
                                     <td><span class="badge bg-white text-dark border border-light-subtle">{{ row.num_pages }}</span></td>
-                                    <td class="text-secondary small">{{ (row.analysis_timestamp | localtime).strftime('%Y-%m-%d %H:%M') if row.analysis_timestamp else 'N/A' }}</td>
+                                    <td class="text-secondary small">{{ row.analysis_timestamp.strftime('%Y-%m-%d %H:%M') if row.analysis_timestamp else 'N/A' }}</td>
                                     <td class="text-end">
                                         <div class="d-flex justify-content-end gap-2">
                                         <a href="{{ url_for('pdf_detail', doc_id=row.id) }}" class="btn btn-sm btn-outline-info me-1"><i data-feather="eye" style="width: 14px;"></i></a>
