@@ -79,9 +79,9 @@ class Analyzer:
             # Konversi deadline ke datetime
             deadline_dt = pd.to_datetime(deadline)
             
-            # Jika deadline tidak punya zona waktu (naive), set ke UTC
+            # Input datetime-local dari form adalah waktu lokal (WIB), bukan UTC
             if deadline_dt.tz is None:
-                deadline_dt = deadline_dt.tz_localize('UTC')
+                deadline_dt = deadline_dt.tz_localize('Asia/Jakarta').tz_convert('UTC')
             else:
                 deadline_dt = deadline_dt.tz_convert('UTC')
 
@@ -153,8 +153,9 @@ class Analyzer:
         if deadline:
             # Perbaikan serupa untuk PDF
             deadline_dt = pd.to_datetime(deadline)
+            # Input datetime-local dari form adalah waktu lokal (WIB), bukan UTC
             if deadline_dt.tz is None:
-                deadline_dt = deadline_dt.tz_localize('UTC')
+                deadline_dt = deadline_dt.tz_localize('Asia/Jakarta').tz_convert('UTC')
             else:
                 deadline_dt = deadline_dt.tz_convert('UTC')
 
@@ -166,8 +167,13 @@ class Analyzer:
             else:
                  pdf_df['modification_date'] = pdf_df['modification_date'].dt.tz_convert('UTC')
 
-            on_time_docs = (pdf_df['modification_date'] <= deadline_dt).sum()
-            stats['deadline_status'] = "Tepat Waktu" if on_time_docs > 0 else "Terlambat"
+            # Status dihitung per dokumen, agar unggahan massal tidak memberi satu status untuk semua
+            per_doc = [
+                None if pd.isna(d) else ("Tepat Waktu" if d <= deadline_dt else "Terlambat")
+                for d in pdf_df['modification_date']
+            ]
+            stats['deadline_status_per_doc'] = per_doc
+            stats['deadline_status'] = per_doc[0] if per_doc else None
 
         return stats
 

@@ -259,7 +259,7 @@ def analyze_and_save_pdfs(pdf_metadata_list, deadline=None):
     
     if deadline:
         stats = local_analyzer.analyze_pdf_data(df.copy(), deadline)
-        df['deadline_status'] = stats.get('deadline_status', None)
+        df['deadline_status'] = stats.get('deadline_status_per_doc', stats.get('deadline_status', None))
     else:
         df['deadline_status'] = None
 
@@ -886,16 +886,16 @@ def process_folder_ai_background(task_id, folder_url, rubric_text, rubric_filena
                     try:
                         import pandas as pd
                         deadline_dt = pd.to_datetime(deadline)
-                        if deadline_dt.tz is None: deadline_dt = deadline_dt.tz_localize('UTC')
+                        if deadline_dt.tz is None: deadline_dt = deadline_dt.tz_localize('Asia/Jakarta')  # input form = WIB
                         
                         mod_date = student_data.get('modification_date') or student_data.get('creation_date')
                         if mod_date:
                             mod_dt = pd.to_datetime(mod_date)
                             if mod_dt.tz is None: mod_dt = mod_dt.tz_localize('UTC')
-                            else: mod_dt = mod_dt.tz_convert('UTC')
+                            mod_dt = mod_dt.tz_convert('Asia/Jakarta')  # tampilkan dalam WIB
                             
                             if mod_dt > deadline_dt:
-                                feedback = f"⚠️ **TERLAMBAT**: Dokumen ini disubmit pada {mod_dt.strftime('%d %b %Y %H:%M')}, melewati tenggat waktu yang ditentukan.\n\n{feedback}"
+                                feedback = f"⚠️ **TERLAMBAT**: Dokumen ini disubmit pada {mod_dt.strftime('%d %b %Y %H:%M')} WIB, melewati tenggat waktu yang ditentukan.\n\n{feedback}"
                             else:
                                 feedback = f"✅ **TEPAT WAKTU**: Dokumen ini disubmit sebelum tenggat waktu.\n\n{feedback}"
                     except Exception as e:
