@@ -78,12 +78,43 @@ class GitExtractor:
                 return category
         return 'Other'
 
+    @staticmethod
+    def _resolve_author_identities(commits_data, identities):
+        """
+        Menyatukan identitas author agar satu orang tidak terhitung sebagai beberapa kontributor.
+        Satu mahasiswa bisa commit dengan nama Git berbeda (misal dari laptop berbeda), sehingga
+        commit dikelompokkan berdasarkan akun GitHub (login). Jika commit tidak terhubung ke akun,
+        dicocokkan lewat email atau nama yang pernah dipakai akun tersebut, atau nama yang sama
+        dengan login setelah spasi/tanda baca dan huruf besar diabaikan (misal "Afgan Galih" = afgangalih);
+        jika tetap tidak ada, nama Git asli dipakai.
+        """
+        def norm(text):
+            return re.sub(r'[^a-z0-9]', '', (text or '').lower())
+
+        email_to_login, name_to_login, norm_login = {}, {}, {}
+        for login, name, email in identities:
+            if login:
+                norm_login.setdefault(norm(login), login)
+                if email:
+                    email_to_login.setdefault(email.lower(), login)
+                if name:
+                    name_to_login.setdefault(name.lower(), login)
+        for info, (login, name, email) in zip(commits_data, identities):
+            resolved = (login
+                        or email_to_login.get((email or '').lower())
+                        or name_to_login.get((name or '').lower())
+                        or (norm_login.get(norm(name)) if norm(name) else None))
+            info['commit_author'] = resolved or name or "Unknown Author"
+        return commits_data
+
     def _extract_commits(self, repo):
         commits_data = []
+        identities = []  # (login GitHub, nama Git, email Git) per commit
         try:
             for commit in repo.get_commits():
                 author_name = commit.commit.author.name if commit.commit.author else "Unknown Author"
                 author_email = commit.commit.author.email if commit.commit.author else "No Email"
+                author_login = commit.author.login if commit.author else None
                 
                 files_changed = []
                 for file in commit.files:
@@ -106,9 +137,10 @@ class GitExtractor:
                     'files_changed': files_changed
                 }
                 commits_data.append(commit_info)
+                identities.append((author_login, author_name, author_email))
         except Exception as e:
             logging.error(f"Error saat mengekstrak commit dari '{repo.full_name}': {e}")
-        return commits_data
+        return self._resolve_author_identities(commits_data, identities)
 
     def _extract_issues(self, repo):
         issues_data = []
@@ -154,7 +186,8 @@ class GitExtractor:
         return prs_data
 
     def extract_git_metadata(self, repo_name):
-        cache_filename = os.path.join(self.CACHE_DIR, f"{repo_name.replace('/', '_')}.json")
+        # Akhiran _v3: cache lama dibuat sebelum penyatuan identitas author, jadi tidak dipakai lagi
+        cache_filename = os.path.join(self.CACHE_DIR, f"{repo_name.replace('/', '_')}_v3.json")
         if os.path.exists(cache_filename):
             with open(cache_filename, 'r') as f:
                 cached_data = json.load(f)

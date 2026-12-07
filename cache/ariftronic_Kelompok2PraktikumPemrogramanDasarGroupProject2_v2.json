@@ -1,0 +1,2775 @@
+{
+    "timestamp": "2026-12-07T16:24:40.971274+00:00",
+    "commits": [
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "4a73f16c807647cb0cb40c279a68af2e7319b0bb",
+            "commit_message": "Merge pull request #6 from ariftronic/Muhammad-Nur-Arif\n\nfeat: perbarui seluruh sistem peminjaman lab, manager laporan, pemeli\u2026",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-25 15:57:55+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": ".gitignore",
+                    "additions": 4,
+                    "deletions": 0,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "README.md",
+                    "additions": 147,
+                    "deletions": 100,
+                    "changes": 247,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/file_manager.py",
+                    "additions": 65,
+                    "deletions": 18,
+                    "changes": 83,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/konstanta.py",
+                    "additions": 13,
+                    "deletions": 1,
+                    "changes": 14,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/logger.py",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 53,
+                    "deletions": 45,
+                    "changes": 98,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_dasar.py",
+                    "additions": 55,
+                    "deletions": 0,
+                    "changes": 55,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_laporan.py",
+                    "additions": 89,
+                    "deletions": 0,
+                    "changes": 89,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 23,
+                    "deletions": 42,
+                    "changes": 65,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pemeliharaan.py",
+                    "additions": 126,
+                    "deletions": 0,
+                    "changes": 126,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 12,
+                    "deletions": 23,
+                    "changes": 35,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_statistik.py",
+                    "additions": 39,
+                    "deletions": 0,
+                    "changes": 39,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 82,
+                    "deletions": 37,
+                    "changes": 119,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 112,
+                    "deletions": 13,
+                    "changes": 125,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 12,
+                    "deletions": 0,
+                    "changes": 12,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/pemeliharaan.py",
+                    "additions": 50,
+                    "deletions": 0,
+                    "changes": 50,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 24,
+                    "deletions": 13,
+                    "changes": 37,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 25,
+                    "deletions": 1,
+                    "changes": 26,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 0,
+                    "deletions": 1,
+                    "changes": 1,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/pemeliharaan.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/pemeliharaan.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/bukti_eksekusi_skenario.md",
+                    "additions": 146,
+                    "deletions": 46,
+                    "changes": 192,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/contoh_laporan/alat_dipinjam_2026-11-25.txt",
+                    "additions": 11,
+                    "deletions": 0,
+                    "changes": 11,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/contoh_laporan/alat_rusak_2026-11-25.txt",
+                    "additions": 10,
+                    "deletions": 0,
+                    "changes": 10,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/contoh_laporan/riwayat_M003_2026-11-25.txt",
+                    "additions": 14,
+                    "deletions": 0,
+                    "changes": 14,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/Rancangan Format Text File Final Kelompok 2.txt",
+                    "additions": 129,
+                    "deletions": 243,
+                    "changes": 372,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML Final Hasil Diskusi Kelompok 2.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/final/UML Implementasi Akhir Kelompok 2.drawio",
+                    "additions": 276,
+                    "deletions": 0,
+                    "changes": 276,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/UML Implementasi Akhir Kelompok 2.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/individu/Project2_Kelompok2_UML-Fatimah Az Zahra.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/individu/Project2_Kelompok2_UML-Muhammad Nur Arif.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/individu/Project2_Kelompok2_UML-Niken Syafira Zulfarida.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/keputusan_desain.md",
+                    "additions": 123,
+                    "deletions": 61,
+                    "changes": 184,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 103,
+                    "deletions": 57,
+                    "changes": 160,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 130,
+                    "deletions": 346,
+                    "changes": 476,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 117,
+                    "deletions": 65,
+                    "changes": 182,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/review_internal.md",
+                    "additions": 185,
+                    "deletions": 173,
+                    "changes": 358,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "tests/fakes.py",
+                    "additions": 18,
+                    "deletions": 3,
+                    "changes": 21,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/skenario_wajib.py",
+                    "additions": 96,
+                    "deletions": 20,
+                    "changes": 116,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_file_manager.py",
+                    "additions": 52,
+                    "deletions": 1,
+                    "changes": 53,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_integrasi.py",
+                    "additions": 112,
+                    "deletions": 52,
+                    "changes": 164,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_laporan.py",
+                    "additions": 55,
+                    "deletions": 0,
+                    "changes": 55,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 33,
+                    "deletions": 0,
+                    "changes": 33,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_menu.py",
+                    "additions": 72,
+                    "deletions": 3,
+                    "changes": 75,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_pemeliharaan.py",
+                    "additions": 92,
+                    "deletions": 0,
+                    "changes": 92,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_statistik.py",
+                    "additions": 36,
+                    "deletions": 0,
+                    "changes": 36,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_transaksi.py",
+                    "additions": 21,
+                    "deletions": 2,
+                    "changes": 23,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "583332687043523bbfeebf3e02a2668454cb0ad6",
+            "commit_message": "feat: perbarui seluruh sistem peminjaman lab, manager laporan, pemeliharaan, statistik, dan dokumen pengujian final",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-25 15:54:45+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": ".gitignore",
+                    "additions": 4,
+                    "deletions": 0,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "README.md",
+                    "additions": 147,
+                    "deletions": 100,
+                    "changes": 247,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/file_manager.py",
+                    "additions": 65,
+                    "deletions": 18,
+                    "changes": 83,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/konstanta.py",
+                    "additions": 13,
+                    "deletions": 1,
+                    "changes": 14,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/logger.py",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 53,
+                    "deletions": 45,
+                    "changes": 98,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_dasar.py",
+                    "additions": 55,
+                    "deletions": 0,
+                    "changes": 55,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_laporan.py",
+                    "additions": 89,
+                    "deletions": 0,
+                    "changes": 89,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 23,
+                    "deletions": 42,
+                    "changes": 65,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pemeliharaan.py",
+                    "additions": 126,
+                    "deletions": 0,
+                    "changes": 126,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 12,
+                    "deletions": 23,
+                    "changes": 35,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_statistik.py",
+                    "additions": 39,
+                    "deletions": 0,
+                    "changes": 39,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 82,
+                    "deletions": 37,
+                    "changes": 119,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 112,
+                    "deletions": 13,
+                    "changes": 125,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 12,
+                    "deletions": 0,
+                    "changes": 12,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/pemeliharaan.py",
+                    "additions": 50,
+                    "deletions": 0,
+                    "changes": 50,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 24,
+                    "deletions": 13,
+                    "changes": 37,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 25,
+                    "deletions": 1,
+                    "changes": 26,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 0,
+                    "deletions": 1,
+                    "changes": 1,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/pemeliharaan.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/pemeliharaan.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/bukti_eksekusi_skenario.md",
+                    "additions": 146,
+                    "deletions": 46,
+                    "changes": 192,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/contoh_laporan/alat_dipinjam_2026-11-25.txt",
+                    "additions": 11,
+                    "deletions": 0,
+                    "changes": 11,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/contoh_laporan/alat_rusak_2026-11-25.txt",
+                    "additions": 10,
+                    "deletions": 0,
+                    "changes": 10,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/contoh_laporan/riwayat_M003_2026-11-25.txt",
+                    "additions": 14,
+                    "deletions": 0,
+                    "changes": 14,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/Rancangan Format Text File Final Kelompok 2.txt",
+                    "additions": 129,
+                    "deletions": 243,
+                    "changes": 372,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML Final Hasil Diskusi Kelompok 2.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/final/UML Implementasi Akhir Kelompok 2.drawio",
+                    "additions": 276,
+                    "deletions": 0,
+                    "changes": 276,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/UML Implementasi Akhir Kelompok 2.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/individu/Project2_Kelompok2_UML-Fatimah Az Zahra.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/individu/Project2_Kelompok2_UML-Muhammad Nur Arif.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/individu/Project2_Kelompok2_UML-Niken Syafira Zulfarida.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "docs/keputusan_desain.md",
+                    "additions": 123,
+                    "deletions": 61,
+                    "changes": 184,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 103,
+                    "deletions": 57,
+                    "changes": 160,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 130,
+                    "deletions": 346,
+                    "changes": 476,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 117,
+                    "deletions": 65,
+                    "changes": 182,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/review_internal.md",
+                    "additions": 185,
+                    "deletions": 173,
+                    "changes": 358,
+                    "status": "renamed"
+                },
+                {
+                    "filename": "tests/fakes.py",
+                    "additions": 18,
+                    "deletions": 3,
+                    "changes": 21,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/skenario_wajib.py",
+                    "additions": 96,
+                    "deletions": 20,
+                    "changes": 116,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_file_manager.py",
+                    "additions": 52,
+                    "deletions": 1,
+                    "changes": 53,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_integrasi.py",
+                    "additions": 112,
+                    "deletions": 52,
+                    "changes": 164,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_laporan.py",
+                    "additions": 55,
+                    "deletions": 0,
+                    "changes": 55,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 33,
+                    "deletions": 0,
+                    "changes": 33,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_menu.py",
+                    "additions": 72,
+                    "deletions": 3,
+                    "changes": 75,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_pemeliharaan.py",
+                    "additions": 92,
+                    "deletions": 0,
+                    "changes": 92,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_statistik.py",
+                    "additions": 36,
+                    "deletions": 0,
+                    "changes": 36,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_transaksi.py",
+                    "additions": 21,
+                    "deletions": 2,
+                    "changes": 23,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "75a733a6767ac044b03df2f419738376b866abfc",
+            "commit_message": "Create Rancangan Format Text File",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-12 15:21:47+00:00",
+            "category": "Styling",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Rancangan Format Text File Faris Rafiuddin Hannan",
+                    "additions": 204,
+                    "deletions": 0,
+                    "changes": 204,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "10f9e7f430c2b27cea28335ea73bbfc3f98098a9",
+            "commit_message": "Add files via upload",
+            "commit_author": "Niken5yafiraZulfarida",
+            "commit_author_email": "230192705+Niken5yafiraZulfarida@users.noreply.github.com",
+            "commit_date": "2026-11-12 15:01:18+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Rancangan Format Text File Niken Syafira Zulfarida.txt",
+                    "additions": 210,
+                    "deletions": 0,
+                    "changes": 210,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "8df44b9a952eea31a6fbe47b6d5d68075b83429f",
+            "commit_message": "Rename UML_Peminjaman_Lab_K3525038_Project 2.png to Project2_Kelompok3_UML-Niken Syafira Zulfarida.drawio2.png",
+            "commit_author": "Niken5yafiraZulfarida",
+            "commit_author_email": "230192705+Niken5yafiraZulfarida@users.noreply.github.com",
+            "commit_date": "2026-11-12 14:21:31+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Project2_Kelompok3_UML-Niken Syafira Zulfarida.drawio2.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "renamed"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "eb63f0c085b335c52b8a203406e7ed2d6446d7dc",
+            "commit_message": "Add files via upload",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-12 14:11:12+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Faris Rafiuddin Hannan_UML Project2_K3525058.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "a8afa941c49b8a8ad7cad4f32881199a02e3e742",
+            "commit_message": "Revise testing results and scenarios in pengujian.md\n\nUpdate testing documentation with detailed results and scenarios.",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:49:32+00:00",
+            "category": "Test",
+            "files_changed": [
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 130,
+                    "deletions": 58,
+                    "changes": 188,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "6784bfb621fc464197a0e3dd42194f4e14731d9d",
+            "commit_message": "Update code_review.md",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-12 13:47:48+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "docs/code_review.md",
+                    "additions": 173,
+                    "deletions": 0,
+                    "changes": 173,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "4a6453e57ce8c9db19804d18222fab9ef97805f1",
+            "commit_message": "Update pengujian.md",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:47:07+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 9,
+                    "deletions": 9,
+                    "changes": 18,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "1c8237cb169e5e5ce409f20bd6ed4162de27b14d",
+            "commit_message": "Add files via upload",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:44:11+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Rancangan Format Text File Fatimah Az Zahra.txt",
+                    "additions": 204,
+                    "deletions": 0,
+                    "changes": 204,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "808a81d755fb742561f8b8562325314e98aac5a8",
+            "commit_message": "Add files via upload",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:40:54+00:00",
+            "category": "Feature",
+            "files_changed": []
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "b8f46c0671ec532107013de25b78726e4be9a5f2",
+            "commit_message": "Add files via upload",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:40:12+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/final/Rancangan Format Text File Final Kelompok 2.txt",
+                    "additions": 248,
+                    "deletions": 0,
+                    "changes": 248,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "8ba5a82727749164fe3a4a7bd3cab4faa97cbbe4",
+            "commit_message": "Delete docs/final/LAPORAN_FINAL_Kelompok2.txt",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:39:54+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "docs/final/LAPORAN_FINAL_Kelompok2.txt",
+                    "additions": 0,
+                    "deletions": 248,
+                    "changes": 248,
+                    "status": "removed"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "c23eb021f37be598992786710ab317737bed1a60",
+            "commit_message": "Delete docs/final/UML_Class_Diagram_Final.png",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:39:42+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "removed"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "53c4162c9819d4882e563f49c890f1fd8a85fe35",
+            "commit_message": "Delete docs/final/UML_Class_Diagram_Final.drawio",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:39:13+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 0,
+                    "deletions": 189,
+                    "changes": 189,
+                    "status": "removed"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "e305e9e1af0947919f015eb1e704a7d67e8a1dec",
+            "commit_message": "Add files via upload",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:38:30+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Rancangan Format Text File Muhammad Nur Arif.txt",
+                    "additions": 201,
+                    "deletions": 0,
+                    "changes": 201,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "8dcff70d95d510c008f4fbcf32eb52f33f851c5e",
+            "commit_message": "Add files via upload",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-12 13:35:56+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/final/LAPORAN_FINAL_Kelompok2.txt",
+                    "additions": 248,
+                    "deletions": 0,
+                    "changes": 248,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "ab9b0cf65dfb38ee2cfa2e9af7792d347e979101",
+            "commit_message": "Delete docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio (1).png",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-12 09:31:37+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio (1).png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "removed"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "2e36bba349d595e725dcb5ea5bc464b41fb4a599",
+            "commit_message": "Add files via upload",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-11 11:44:36+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/final/Project2_Kelompok3_UML FINAL.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "7a8a5351a45f3f55c1246e625e42d9f37e2cf22b",
+            "commit_message": "Add files via upload",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-11 11:29:13+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Project2_Kelompok3_UML-Fatimah Az Zahra.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "dfb8ddb5fb27001bf5adb283ff5858a8eef0c1b3",
+            "commit_message": "Merge pull request #4 from ariftronic/Muhammad-Nur-Arif\n\ndocs: perbarui dokumentasi akhir, bukti eksekusi skenario wajib, dan \u2026",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-11 09:24:31+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 40,
+                    "deletions": 5,
+                    "changes": 45,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/mahasiswa.txt",
+                    "additions": 3,
+                    "deletions": 3,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/bukti_eksekusi_skenario.md",
+                    "additions": 540,
+                    "deletions": 0,
+                    "changes": 540,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/code_review.md",
+                    "additions": 0,
+                    "deletions": 106,
+                    "changes": 106,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 188,
+                    "deletions": 35,
+                    "changes": 223,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/keputusan_desain.md",
+                    "additions": 15,
+                    "deletions": 3,
+                    "changes": 18,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 6,
+                    "deletions": 5,
+                    "changes": 11,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 38,
+                    "deletions": 28,
+                    "changes": 66,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 7,
+                    "deletions": 0,
+                    "changes": 7,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/skenario_wajib.py",
+                    "additions": 536,
+                    "deletions": 0,
+                    "changes": 536,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "e49400e2965d204db209079513ef81d0e698d0d5",
+            "commit_message": "docs: perbarui dokumentasi akhir, bukti eksekusi skenario wajib, dan diagram UML final",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-11 09:23:25+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 40,
+                    "deletions": 5,
+                    "changes": 45,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/mahasiswa.txt",
+                    "additions": 3,
+                    "deletions": 3,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/bukti_eksekusi_skenario.md",
+                    "additions": 540,
+                    "deletions": 0,
+                    "changes": 540,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/code_review.md",
+                    "additions": 0,
+                    "deletions": 106,
+                    "changes": 106,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 188,
+                    "deletions": 35,
+                    "changes": 223,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/keputusan_desain.md",
+                    "additions": 15,
+                    "deletions": 3,
+                    "changes": 18,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 6,
+                    "deletions": 5,
+                    "changes": 11,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 38,
+                    "deletions": 28,
+                    "changes": 66,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 7,
+                    "deletions": 0,
+                    "changes": 7,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/skenario_wajib.py",
+                    "additions": 536,
+                    "deletions": 0,
+                    "changes": 536,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "5f053932662026b002961acaa00e34326ca04e86",
+            "commit_message": "upload file uml",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-10 16:32:22+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Project2_Kelompok3_UML-Muhammad Nur Arif.drawio.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "de1f656cb471ceca5d267074f60c9b783a94cd58",
+            "commit_message": "Merge pull request #3 from ariftronic/Muhammad-Nur-Arif\n\ndocs & test: integrasi perbaikan dokumen pengujian, keputusan desain,\u2026",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-10 16:19:44+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 13,
+                    "deletions": 5,
+                    "changes": 18,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 30,
+                    "deletions": 4,
+                    "changes": 34,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 38,
+                    "deletions": 14,
+                    "changes": 52,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 26,
+                    "deletions": 55,
+                    "changes": 81,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 3,
+                    "deletions": 2,
+                    "changes": 5,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 6,
+                    "deletions": 4,
+                    "changes": 10,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data_sampel/mahasiswa.txt",
+                    "additions": 3,
+                    "deletions": 3,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/code_review.md",
+                    "additions": 104,
+                    "deletions": 0,
+                    "changes": 104,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 36,
+                    "deletions": 1,
+                    "changes": 37,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/keputusan_desain.md",
+                    "additions": 65,
+                    "deletions": 0,
+                    "changes": 65,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 16,
+                    "deletions": 7,
+                    "changes": 23,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 80,
+                    "deletions": 2,
+                    "changes": 82,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 56,
+                    "deletions": 0,
+                    "changes": 56,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/fakes.py",
+                    "additions": 10,
+                    "deletions": 2,
+                    "changes": 12,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_integrasi.py",
+                    "additions": 138,
+                    "deletions": 3,
+                    "changes": 141,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 8,
+                    "deletions": 2,
+                    "changes": 10,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_menu.py",
+                    "additions": 150,
+                    "deletions": 0,
+                    "changes": 150,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "66f7247bae5bae5cd98cd56e380443b26ff99cdd",
+            "commit_message": "docs & test: integrasi perbaikan dokumen pengujian, keputusan desain, dan pengujian menu",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-10 15:52:51+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 13,
+                    "deletions": 5,
+                    "changes": 18,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 30,
+                    "deletions": 4,
+                    "changes": 34,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 38,
+                    "deletions": 14,
+                    "changes": 52,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 26,
+                    "deletions": 55,
+                    "changes": 81,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 3,
+                    "deletions": 2,
+                    "changes": 5,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 6,
+                    "deletions": 4,
+                    "changes": 10,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data_sampel/mahasiswa.txt",
+                    "additions": 3,
+                    "deletions": 3,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/code_review.md",
+                    "additions": 104,
+                    "deletions": 0,
+                    "changes": 104,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 36,
+                    "deletions": 1,
+                    "changes": 37,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/keputusan_desain.md",
+                    "additions": 65,
+                    "deletions": 0,
+                    "changes": 65,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 16,
+                    "deletions": 7,
+                    "changes": 23,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 80,
+                    "deletions": 2,
+                    "changes": 82,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 56,
+                    "deletions": 0,
+                    "changes": 56,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/fakes.py",
+                    "additions": 10,
+                    "deletions": 2,
+                    "changes": 12,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_integrasi.py",
+                    "additions": 138,
+                    "deletions": 3,
+                    "changes": 141,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 8,
+                    "deletions": 2,
+                    "changes": 10,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_menu.py",
+                    "additions": 150,
+                    "deletions": 0,
+                    "changes": 150,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "7b681264fe46354517d2c27bd133479958637fbe",
+            "commit_message": "Merge pull request #2 from ariftronic/Muhammad-Nur-Arif\n\nPerbarui Kode Terbaru di fix in",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-10 14:05:37+00:00",
+            "category": "Fix",
+            "files_changed": [
+                {
+                    "filename": "app/file_manager.py",
+                    "additions": 20,
+                    "deletions": 31,
+                    "changes": 51,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/konstanta.py",
+                    "additions": 24,
+                    "deletions": 39,
+                    "changes": 63,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/logger.py",
+                    "additions": 3,
+                    "deletions": 4,
+                    "changes": 7,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 11,
+                    "deletions": 25,
+                    "changes": 36,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 11,
+                    "deletions": 20,
+                    "changes": 31,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 36,
+                    "deletions": 156,
+                    "changes": 192,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 161,
+                    "deletions": 0,
+                    "changes": 161,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 128,
+                    "deletions": 177,
+                    "changes": 305,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 5,
+                    "deletions": 18,
+                    "changes": 23,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 4,
+                    "deletions": 10,
+                    "changes": 14,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 86,
+                    "deletions": 3,
+                    "changes": 89,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 32,
+                    "deletions": 67,
+                    "changes": 99,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 1,
+                    "deletions": 1,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "main.py",
+                    "additions": 1,
+                    "deletions": 7,
+                    "changes": 8,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/fakes.py",
+                    "additions": 83,
+                    "deletions": 0,
+                    "changes": 83,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_file_manager.py",
+                    "additions": 38,
+                    "deletions": 47,
+                    "changes": 85,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_integrasi.py",
+                    "additions": 287,
+                    "deletions": 0,
+                    "changes": 287,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 91,
+                    "deletions": 112,
+                    "changes": 203,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_transaksi.py",
+                    "additions": 231,
+                    "deletions": 0,
+                    "changes": 231,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "979ab942056f399f90019af54eb54e97f1e730da",
+            "commit_message": "Merge branch 'main' into Muhammad-Nur-Arif",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-10 14:04:58+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 2,
+                    "deletions": 2,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/alat.txt",
+                    "additions": 10,
+                    "deletions": 1,
+                    "changes": 11,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/detail_transaksi.txt",
+                    "additions": 5,
+                    "deletions": 1,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/mahasiswa.txt",
+                    "additions": 5,
+                    "deletions": 1,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/transaksi.txt",
+                    "additions": 3,
+                    "deletions": 1,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio (1).png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 247,
+                    "deletions": 0,
+                    "changes": 247,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "238f84955d4e1d6a4010516bd63f7c6099e002ed",
+            "commit_message": "feat: implementasi lengkap sistem peminjaman lab (model, manager, menu, tests, data_sampel, UML final)",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-10 13:49:33+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "app/file_manager.py",
+                    "additions": 20,
+                    "deletions": 31,
+                    "changes": 51,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/konstanta.py",
+                    "additions": 24,
+                    "deletions": 39,
+                    "changes": 63,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/logger.py",
+                    "additions": 3,
+                    "deletions": 4,
+                    "changes": 7,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 121,
+                    "deletions": 0,
+                    "changes": 121,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 96,
+                    "deletions": 0,
+                    "changes": 96,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 36,
+                    "deletions": 0,
+                    "changes": 36,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 161,
+                    "deletions": 0,
+                    "changes": 161,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 128,
+                    "deletions": 177,
+                    "changes": 305,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 43,
+                    "deletions": 1,
+                    "changes": 44,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 24,
+                    "deletions": 1,
+                    "changes": 25,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 86,
+                    "deletions": 3,
+                    "changes": 89,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 78,
+                    "deletions": 0,
+                    "changes": 78,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data_sampel/alat.txt",
+                    "additions": 10,
+                    "deletions": 0,
+                    "changes": 10,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/detail_transaksi.txt",
+                    "additions": 5,
+                    "deletions": 0,
+                    "changes": 5,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/log.txt",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/mahasiswa.txt",
+                    "additions": 5,
+                    "deletions": 0,
+                    "changes": 5,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/transaksi.txt",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "main.py",
+                    "additions": 1,
+                    "deletions": 7,
+                    "changes": 8,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/fakes.py",
+                    "additions": 83,
+                    "deletions": 0,
+                    "changes": 83,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_file_manager.py",
+                    "additions": 38,
+                    "deletions": 47,
+                    "changes": 85,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/test_integrasi.py",
+                    "additions": 287,
+                    "deletions": 0,
+                    "changes": 287,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 233,
+                    "deletions": 0,
+                    "changes": 233,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_transaksi.py",
+                    "additions": 231,
+                    "deletions": 0,
+                    "changes": 231,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "2f457952c8800dc8d6bf33ead010eeae2aab84f9",
+            "commit_message": "Add files via upload",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-10 09:42:35+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio (1).png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "93d0b7bf5524b6916a8f1d9a5c265d3ac0b84c06",
+            "commit_message": "Delete docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-10 09:39:38+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio",
+                    "additions": 0,
+                    "deletions": 13,
+                    "changes": 13,
+                    "status": "removed"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "3ad73d42300d0afa8d450ca864723209bde861e0",
+            "commit_message": "Add files via upload",
+            "commit_author": "farisrafiuddin82-oss",
+            "commit_author_email": "farisrafiuddin82@gmail.com",
+            "commit_date": "2026-11-10 09:37:10+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/Faris Rafiuddin Hannan_UML Peminjaman Lab_K3525058.drawio",
+                    "additions": 13,
+                    "deletions": 0,
+                    "changes": 13,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "175c78cea659bd84c7ca40a359e33c8023d73d2a",
+            "commit_message": "Update pengujian.md",
+            "commit_author": "Niken5yafiraZulfarida",
+            "commit_author_email": "230192705+Niken5yafiraZulfarida@users.noreply.github.com",
+            "commit_date": "2026-11-09 14:20:40+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 247,
+                    "deletions": 0,
+                    "changes": 247,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "31a2e68e9f938019ec2df81a2a7c5fcda2808036",
+            "commit_message": "Update manager_pengembalian.py\n\nSedikit pembersihan kode program",
+            "commit_author": "Niken5yafiraZulfarida",
+            "commit_author_email": "230192705+Niken5yafiraZulfarida@users.noreply.github.com",
+            "commit_date": "2026-11-09 14:17:29+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 0,
+                    "deletions": 17,
+                    "changes": 17,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "c4a59acf5ba93dddf71dd153a23963cd7bad1505",
+            "commit_message": "Update manager_pengembalian.py",
+            "commit_author": "Niken5yafiraZulfarida",
+            "commit_author_email": "230192705+Niken5yafiraZulfarida@users.noreply.github.com",
+            "commit_date": "2026-11-09 14:07:53+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 173,
+                    "deletions": 0,
+                    "changes": 173,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "14fbd1c7b478557be4c79c932884514e9646a2c8",
+            "commit_message": "Update README.md",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-09 08:34:11+00:00",
+            "category": "Documentation",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 2,
+                    "deletions": 2,
+                    "changes": 4,
+                    "status": "modified"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "bc5b9f0cc2e915134bc9ea2e8263818abea96b00",
+            "commit_message": "Merge pull request #1 from ariftronic/Fatimah-Az-Zahra\n\nfeat: implementasi bagian Rara (models, manager, validasi, data_sampe\u2026",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-09 08:31:18+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 135,
+                    "deletions": 0,
+                    "changes": 135,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 105,
+                    "deletions": 0,
+                    "changes": 105,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 56,
+                    "deletions": 1,
+                    "changes": 57,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 30,
+                    "deletions": 1,
+                    "changes": 31,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 113,
+                    "deletions": 0,
+                    "changes": 113,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/alat.txt",
+                    "additions": 10,
+                    "deletions": 1,
+                    "changes": 11,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/detail_transaksi.txt",
+                    "additions": 5,
+                    "deletions": 1,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 0,
+                    "deletions": 1,
+                    "changes": 1,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/mahasiswa.txt",
+                    "additions": 5,
+                    "deletions": 1,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/transaksi.txt",
+                    "additions": 3,
+                    "deletions": 1,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data_sampel/alat.txt",
+                    "additions": 10,
+                    "deletions": 0,
+                    "changes": 10,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/detail_transaksi.txt",
+                    "additions": 5,
+                    "deletions": 0,
+                    "changes": 5,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/log.txt",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/mahasiswa.txt",
+                    "additions": 5,
+                    "deletions": 0,
+                    "changes": 5,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/transaksi.txt",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 254,
+                    "deletions": 0,
+                    "changes": 254,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "d5f3f768a2985ddae19463c2d61330b92ed52be4",
+            "commit_message": "feat: implementasi bagian Rara (models, manager, validasi, data_sampel, tests, docs)",
+            "commit_author": "fatimahzahrara",
+            "commit_author_email": "fatimahzahrara@student.uns.ac.id",
+            "commit_date": "2026-11-09 08:29:10+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 135,
+                    "deletions": 0,
+                    "changes": 135,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 105,
+                    "deletions": 0,
+                    "changes": 105,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 56,
+                    "deletions": 1,
+                    "changes": 57,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 30,
+                    "deletions": 1,
+                    "changes": 31,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 113,
+                    "deletions": 0,
+                    "changes": 113,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/alat.txt",
+                    "additions": 10,
+                    "deletions": 1,
+                    "changes": 11,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/detail_transaksi.txt",
+                    "additions": 5,
+                    "deletions": 1,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 0,
+                    "deletions": 1,
+                    "changes": 1,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/mahasiswa.txt",
+                    "additions": 5,
+                    "deletions": 1,
+                    "changes": 6,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data/transaksi.txt",
+                    "additions": 3,
+                    "deletions": 1,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "data_sampel/alat.txt",
+                    "additions": 10,
+                    "deletions": 0,
+                    "changes": 10,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/detail_transaksi.txt",
+                    "additions": 5,
+                    "deletions": 0,
+                    "changes": 5,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/log.txt",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/mahasiswa.txt",
+                    "additions": 5,
+                    "deletions": 0,
+                    "changes": 5,
+                    "status": "added"
+                },
+                {
+                    "filename": "data_sampel/transaksi.txt",
+                    "additions": 3,
+                    "deletions": 0,
+                    "changes": 3,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/UML_Class_Diagram_Final.drawio",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_mahasiswa_alat.py",
+                    "additions": 254,
+                    "deletions": 0,
+                    "changes": 254,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "99c1b7c89ffde9f469f59bc3f339749488f91833",
+            "commit_message": "feat: implementasi bagian Arif (konstanta, file_manager, logger, menu, tests, docs)",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-05 02:15:35+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "README.md",
+                    "additions": 103,
+                    "deletions": 2,
+                    "changes": 105,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/__init__.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/file_manager.py",
+                    "additions": 123,
+                    "deletions": 1,
+                    "changes": 124,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/konstanta.py",
+                    "additions": 44,
+                    "deletions": 1,
+                    "changes": 45,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/logger.py",
+                    "additions": 22,
+                    "deletions": 1,
+                    "changes": 23,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/__init__.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 351,
+                    "deletions": 2,
+                    "changes": 353,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/__init__.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 0,
+                    "deletions": 4,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 0,
+                    "deletions": 4,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 0,
+                    "deletions": 4,
+                    "changes": 4,
+                    "status": "modified"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "docs/kontrak_antarmodul.md",
+                    "additions": 84,
+                    "deletions": 0,
+                    "changes": 84,
+                    "status": "added"
+                },
+                {
+                    "filename": "main.py",
+                    "additions": 0,
+                    "deletions": 2,
+                    "changes": 2,
+                    "status": "modified"
+                },
+                {
+                    "filename": "tests/__init__.py",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                },
+                {
+                    "filename": "tests/test_file_manager.py",
+                    "additions": 142,
+                    "deletions": 0,
+                    "changes": 142,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "21fb4c9b366930b6b9bca2e1e45ba971d2bf3d7b",
+            "commit_message": "Add files via upload",
+            "commit_author": "Niken5yafiraZulfarida",
+            "commit_author_email": "230192705+Niken5yafiraZulfarida@users.noreply.github.com",
+            "commit_date": "2026-11-05 02:03:40+00:00",
+            "category": "Feature",
+            "files_changed": [
+                {
+                    "filename": "docs/individu/UML_Peminjaman_Lab_K3525038_Project 2.png",
+                    "additions": 0,
+                    "deletions": 0,
+                    "changes": 0,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "174273cc43a503316dfae66def321b7a53768fd9",
+            "commit_message": "chore: inisialisasi struktur folder dan file kerangka proyek",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-05 01:48:10+00:00",
+            "category": "Chore",
+            "files_changed": [
+                {
+                    "filename": "app/__init__.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/file_manager.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/konstanta.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/logger.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/__init__.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_alat.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_mahasiswa.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_pengembalian.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/manager/manager_transaksi.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/menu.py",
+                    "additions": 6,
+                    "deletions": 0,
+                    "changes": 6,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/models/__init__.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/models/alat.py",
+                    "additions": 6,
+                    "deletions": 0,
+                    "changes": 6,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/models/mahasiswa.py",
+                    "additions": 6,
+                    "deletions": 0,
+                    "changes": 6,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/models/transaksi.py",
+                    "additions": 10,
+                    "deletions": 0,
+                    "changes": 10,
+                    "status": "added"
+                },
+                {
+                    "filename": "app/validasi.py",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "data/alat.txt",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "data/detail_transaksi.txt",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "data/log.txt",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "data/mahasiswa.txt",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "data/transaksi.txt",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/code_review.md",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/final/.gitkeep",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/individu/.gitkeep",
+                    "additions": 1,
+                    "deletions": 0,
+                    "changes": 1,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/pengujian.md",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "docs/refleksi.md",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                },
+                {
+                    "filename": "main.py",
+                    "additions": 11,
+                    "deletions": 0,
+                    "changes": 11,
+                    "status": "added"
+                }
+            ]
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "commit_sha": "62ad9783a783e525790dd98fb4c82f0ffe51885e",
+            "commit_message": "Initial commit",
+            "commit_author": "ariftronic",
+            "commit_author_email": "muhammadnurarif18@student.uns.ac.id",
+            "commit_date": "2026-11-05 00:56:54+00:00",
+            "category": "Other",
+            "files_changed": [
+                {
+                    "filename": ".gitignore",
+                    "additions": 220,
+                    "deletions": 0,
+                    "changes": 220,
+                    "status": "added"
+                },
+                {
+                    "filename": "LICENSE",
+                    "additions": 21,
+                    "deletions": 0,
+                    "changes": 21,
+                    "status": "added"
+                },
+                {
+                    "filename": "README.md",
+                    "additions": 2,
+                    "deletions": 0,
+                    "changes": 2,
+                    "status": "added"
+                }
+            ]
+        }
+    ],
+    "issues": [],
+    "pull_requests": [
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "pr_number": 6,
+            "pr_title": "feat: perbarui seluruh sistem peminjaman lab, manager laporan, pemeli\u2026",
+            "pr_creator": "ariftronic",
+            "pr_state": "closed",
+            "pr_created_at": "2026-11-25 15:57:29+00:00",
+            "pr_closed_at": "2026-11-25 15:57:55+00:00",
+            "pr_merged": true,
+            "pr_merged_at": "2026-11-25 15:57:55+00:00",
+            "pr_commits": 1,
+            "pr_additions": 2772,
+            "pr_deletions": 1366
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "pr_number": 5,
+            "pr_title": "feat: modul peminjaman (Transaksi dan ManagerTransaksi)Faris rafiuddin hannan",
+            "pr_creator": "farisrafiuddin82-oss",
+            "pr_state": "open",
+            "pr_created_at": "2026-11-12 09:17:55+00:00",
+            "pr_closed_at": null,
+            "pr_merged": false,
+            "pr_merged_at": null,
+            "pr_commits": 10,
+            "pr_additions": 444,
+            "pr_deletions": 58
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "pr_number": 4,
+            "pr_title": "docs: perbarui dokumentasi akhir, bukti eksekusi skenario wajib, dan \u2026",
+            "pr_creator": "ariftronic",
+            "pr_state": "closed",
+            "pr_created_at": "2026-11-11 09:23:55+00:00",
+            "pr_closed_at": "2026-11-11 09:24:32+00:00",
+            "pr_merged": true,
+            "pr_merged_at": "2026-11-11 09:24:32+00:00",
+            "pr_commits": 1,
+            "pr_additions": 1375,
+            "pr_deletions": 185
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "pr_number": 3,
+            "pr_title": "docs & test: integrasi perbaikan dokumen pengujian, keputusan desain,\u2026",
+            "pr_creator": "ariftronic",
+            "pr_state": "closed",
+            "pr_created_at": "2026-11-10 16:14:07+00:00",
+            "pr_closed_at": "2026-11-10 16:19:45+00:00",
+            "pr_merged": true,
+            "pr_merged_at": "2026-11-10 16:19:44+00:00",
+            "pr_commits": 1,
+            "pr_additions": 786,
+            "pr_deletions": 104
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "pr_number": 2,
+            "pr_title": "Perbarui Kode Terbaru di fix in",
+            "pr_creator": "ariftronic",
+            "pr_state": "closed",
+            "pr_created_at": "2026-11-10 14:00:18+00:00",
+            "pr_closed_at": "2026-11-10 14:05:37+00:00",
+            "pr_merged": true,
+            "pr_merged_at": "2026-11-10 14:05:37+00:00",
+            "pr_commits": 2,
+            "pr_additions": 1256,
+            "pr_deletions": 717
+        },
+        {
+            "repo_name": "ariftronic/Kelompok2PraktikumPemrogramanDasarGroupProject2",
+            "pr_number": 1,
+            "pr_title": "feat: implementasi bagian Rara (models, manager, validasi, data_sampe\u2026",
+            "pr_creator": "ariftronic",
+            "pr_state": "closed",
+            "pr_created_at": "2026-11-09 08:31:03+00:00",
+            "pr_closed_at": "2026-11-09 08:31:19+00:00",
+            "pr_merged": true,
+            "pr_merged_at": "2026-11-09 08:31:19+00:00",
+            "pr_commits": 1,
+            "pr_additions": 740,
+            "pr_deletions": 7
+        }
+    ]
+}
